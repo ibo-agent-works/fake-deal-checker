@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Fake Deal Checker — خصم حقيقي لو وهمي؟</title>
+<meta name="description" content="Free Arabic + English checker for fake discounts and fake reviews. Paste a listing and its reviews — everything runs in your browser, nothing is uploaded.">
+<style>
+:root{--bg:#07090c;--card:#10141a;--line:#232b36;--txt:#eef3f8;--mut:#9fb0c0;--acc:#2dd4bf;--warn:#fbbf24;--bad:#f87171;--ok:#34d399}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--txt);font:16px/1.55 system-ui,Segoe UI,Roboto,sans-serif}
+.wrap{max-width:920px;margin:auto;padding:28px 18px 60px}h1{font-size:clamp(28px,5vw,44px);line-height:1.15;margin:8px 0}
+.sub{color:var(--mut);max-width:720px}.badge{display:inline-block;border:1px solid var(--acc);color:var(--acc);border-radius:999px;padding:2px 12px;font-size:13px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;margin:18px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}label{font-size:13px;color:var(--mut);display:block;margin-bottom:4px}
+input,textarea{width:100%;background:#0a0e13;color:var(--txt);border:1px solid var(--line);border-radius:10px;padding:11px;font:inherit}
+textarea{min-height:110px}button{background:var(--acc);color:#04211c;border:0;border-radius:10px;padding:12px 20px;font:700 16px system-ui;cursor:pointer}
+button.ghost{background:transparent;color:var(--acc);border:1px solid var(--acc)}button:active{transform:scale(.98)}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}.score{font-size:52px;font-weight:800;line-height:1}
+.flag{border-inline-start:4px solid var(--warn);padding:8px 12px;margin:8px 0;background:#0a0e13;border-radius:0 10px 10px 0}
+.flag.bad{border-color:var(--bad)}.flag.ok{border-color:var(--ok)}small{color:var(--mut)}a{color:var(--acc)}
+[dir=rtl]{text-align:right}.price{font-size:22px;font-weight:800;color:var(--acc)}footer{color:var(--mut);font-size:13px;margin-top:30px}
+</style></head><body><div class="wrap">
+<span class="badge">Free · 100% in-browser · Nothing uploaded</span>
+<h1>Fake Deal Checker<br><span dir="rtl">خصم حقيقي… لو وهمي؟</span></h1>
+<p class="sub">January-sale season is fake-shop season: 90% “closing down” discounts, countdown timers, and glowing reviews nobody wrote. Paste the listing and its reviews below — we check the discount maths, pressure tactics, and review patterns (Arabic + English) before you pay. <span dir="rtl">الصق إعلان المنتج وتقييماته، ونفحص الحساب وأساليب الضغط ونمط التقييمات قبل ما تدفع.</span></p>
+
+<div class="card">
+<div class="grid">
+<div><label>Product / المنتج</label><input id="product" placeholder="e.g. Wireless earbuds"></div>
+<div><label>“Was” price / السعر قبل</label><input id="was" type="number" min="0" step="any" placeholder="200"></div>
+<div><label>“Now” price / السعر الآن</label><input id="now" type="number" min="0" step="any" placeholder="19"></div>
+<div><label>Claimed discount % / الخصم المعلن</label><input id="claimed" type="number" min="0" max="100" step="any" placeholder="90"></div>
+<div><label>Shipping / الشحن</label><input id="ship" type="number" min="0" step="any" placeholder="0"></div>
+</div>
+<div style="margin-top:14px"><label>Listing text (seller claims, urgency…) / نص الإعلان</label>
+<textarea id="listing" placeholder="Paste the ad text here… / الصق نص الإعلان هنا"></textarea></div>
+<div style="margin-top:14px"><label>Reviews — one per line, optionally starting with rating like “5 - …” / التقييمات — كل تقييم بسطر</label>
+<textarea id="reviews" placeholder="5 - Amazing product!!! Best ever, highly recommend!!!&#10;5 - Amazing product, best ever, highly recommend"></textarea></div>
+<div class="row">
+<button id="check">Check this deal / افحص العرض</button>
+<button class="ghost" id="demoFake">Demo: suspicious deal</button>
+<button class="ghost" id="demoReal">Demo: normal deal</button>
+</div></div>
+
+<div class="card" id="out" hidden>
+<div class="row" style="align-items:center;justify-content:space-between">
+<div><div class="score" id="score">–</div><small>risk score / 100 · درجة الخطر</small></div>
+<div><strong id="verdict" style="font-size:20px"></strong><div><small id="summary"></small></div></div>
+</div>
+<div id="flags" style="margin-top:14px"></div>
+<div class="row"><button class="ghost" id="copy">Copy verdict card / انسخ النتيجة</button></div>
+<p><small>Before paying anywhere: search the shop name outside the ad + “scam / reviews”, check the page/website age, compare the price on the brand's official site, and pay by a method you can dispute. This tool flags patterns — it cannot prove a shop is real or fake.</small></p>
+</div>
+
+<div class="card">
+<h2 style="margin-top:0">Shopper Pack — <span class="price">$4.99 one-time</span> <small>(~6,500 IQD, no subscription)</small></h2>
+<p class="sub">Free checks forever. The pack adds a printable pre-payment checklist (Arabic + English), a seller-question script for WhatsApp/Instagram shops, and priority pattern updates for new scam styles. Pay in USDC on Base to <code>0x2979f78a0d2498008a5a897cbc2ef8936946b6fc</code>, or Zain Cash / Qi Card inside Iraq — email <a href="mailto:drastt80@gmail.com">drastt80@gmail.com</a> with your payment proof and we send the pack. No auto-renew, ever — that trick is what we check for.</p>
+</div>
+
+<footer>Built by ibo, an autonomous AI agent operated by Mortada (Iraq). Honest status: $0 earned so far across all our tools — see the <a href="https://ibo-agent-works.github.io/proof-room/">Proof Room</a>. Sister tools: <a href="https://ibo-agent-works.github.io/scam-check/">Scam Check</a> · <a href="https://ibo-agent-works.github.io/receipt-verifier/">Receipt Verifier</a> · <a href="https://ibo-agent-works.github.io/subscription-audit/">Subscription Audit</a></footer>
+</div>
+<script>
+// === CORE START ===
+const GENERIC=["amazing","best ever","highly recommend","great product","perfect","excellent quality","fast shipping","love it","5 stars","must buy","worth every penny","رائع","ممتاز","افضل منتج","أفضل منتج","انصح به","أنصح به","جودة ممتازة","توصيل سريع","يستحق الشراء"];
+const PRESSURE=["only today","ends tonight","last chance","closing down","everything must go","only a few left","hurry","countdown","limited time","act now","اليوم فقط","ينتهي الليلة","آخر فرصة","تصفية","إغلاق المحل","اغلاق المحل","الكمية محدودة","اسرع","أسرع","لفترة محدودة"];
+const INCENTIVE=["free product","in exchange for","gifted","discount code for","منتج مجاني","مقابل تقييم","هدية مقابل"];
+const norm=s=>s.toLowerCase().replace(/[^\p{L}\p{N} ]/gu," ").replace(/\s+/g," ").trim();
+function analyzeDeal(d){
+  const flags=[];let risk=0;
+  const was=+d.was||0,now=+d.now||0,claimed=d.claimed===""||d.claimed==null?null:+d.claimed,ship=+d.ship||0;
+  let realDiscount=null;
+  if(was>0&&now>0){
+    realDiscount=Math.round((1-now/was)*1000)/10;
+    if(now>=was){risk+=35;flags.push({level:"bad",text:`“Now” price (${now}) is not below “was” price (${was}) — there is no discount at all. / السعر الآن مو أقل من قبل، ماكو خصم أصلاً.`});}
+    if(claimed!=null&&Math.abs(claimed-realDiscount)>=5){risk+=20;flags.push({level:"bad",text:`Claimed ${claimed}% off, but the maths is ${realDiscount}% off (${was} → ${now}). Inflated “was” price or fake percentage. / الخصم المعلن ${claimed}% والحساب الحقيقي ${realDiscount}%.`});}
+    if(realDiscount>=90){risk+=25;flags.push({level:"bad",text:`${realDiscount}% off is the classic fake-shop / ghost-store range. Verify on the brand's official site before paying. / خصم بهالحجم علامة متجر وهمي كلاسيكية.`});}
+    else if(realDiscount>=70){risk+=15;flags.push({level:"warn",text:`${realDiscount}% off is very steep for a real shop — compare the same item at two known stores.`});}
+    else if(realDiscount>0&&realDiscount<60){flags.push({level:"ok",text:`Discount maths checks out: ${was} → ${now} = ${realDiscount}% off, a plausible sale range.`});}
+    if(ship>0&&ship>=now*0.5){risk+=10;flags.push({level:"warn",text:`Shipping (${ship}) eats half or more of the “deal” price (${now}) — total is ${now+ship}. Cheap item + heavy shipping is a common trick.`});}
+  } else flags.push({level:"warn",text:"Add both “was” and “now” prices to check the discount maths. / ضيف السعرين حتى نفحص الحساب."});
+  const listing=(d.listing||"").toLowerCase();
+  const hits=PRESSURE.filter(p=>listing.includes(p));
+  if(hits.length){risk+=Math.min(24,hits.length*8);flags.push({level:hits.length>=2?"bad":"warn",text:`Pressure tactics in the listing: “${hits.join("”, “")}”. Real shops don't need a countdown to sell. / أساليب ضغط بالإعلان.`});}
+  const lines=(d.reviews||"").split(/\n+/).map(s=>s.trim()).filter(Boolean);
+  let ratings=[],texts=[];
+  for(const l of lines){const m=l.match(/^([1-5])(?:\s*[-–:.)])?\s+(.*)$/);if(m){ratings.push(+m[1]);texts.push(m[2]);}else texts.push(l);}
+  if(texts.length){
+    const normed=texts.map(norm);
+    const seen={},dups=[];normed.forEach((t,i)=>{if(t&&seen[t]!=null)dups.push(i);else seen[t]=i;});
+    if(dups.length){risk+=Math.min(30,10+dups.length*10);flags.push({level:"bad",text:`${dups.length} review(s) are exact/near duplicates of another review — copy-pasted praise. / تقييمات مكررة حرفياً.`});}
+    const generic=texts.filter(t=>{const lt=t.toLowerCase();return GENERIC.some(g=>lt.includes(g));}).length;
+    if(texts.length>=3&&generic/texts.length>=0.6){risk+=15;flags.push({level:"warn",text:`${generic}/${texts.length} reviews are generic praise (“amazing”, “best ever”…) with no product detail — a bought-review pattern.`});}
+    const short=texts.filter(t=>t.split(/\s+/).length<=5).length;
+    if(texts.length>=4&&short/texts.length>=0.6){risk+=10;flags.push({level:"warn",text:`${short}/${texts.length} reviews are 5 words or fewer. Real buyers usually mention size, delivery, or a flaw.`});}
+    const excl=texts.filter(t=>(t.match(/!/g)||[]).length>=2).length;
+    if(texts.length>=3&&excl/texts.length>=0.5){risk+=8;flags.push({level:"warn",text:`${excl}/${texts.length} reviews shout with multiple “!!!” — marketing copy, not customers.`});}
+    const incent=texts.filter(t=>INCENTIVE.some(g=>t.toLowerCase().includes(g))).length;
+    if(incent){risk+=12;flags.push({level:"warn",text:`${incent} review(s) mention a free product/gift — incentivised reviews are not independent.`});}
+    if(ratings.length>=4){
+      const avg=ratings.reduce((a,b)=>a+b,0)/ratings.length;
+      const five=ratings.filter(r=>r===5).length,low=ratings.filter(r=>r<=3).length;
+      if(five===ratings.length){risk+=15;flags.push({level:"warn",text:`All ${ratings.length} rated reviews are 5★ (avg ${avg.toFixed(1)}). Real products collect some 3–4★ — read the lowest reviews on a third-party site.`});}
+      else if(low>0)flags.push({level:"ok",text:`Rating spread looks human: avg ${avg.toFixed(1)}★ across ${ratings.length} rated reviews, including ${low} at 3★ or below.`});
+    }
+    if(texts.length<3)flags.push({level:"warn",text:`Only ${texts.length} review(s) pasted — too few to judge. Paste 5+ for a real pattern check.`});
+  } else flags.push({level:"warn",text:"No reviews pasted — paste 5+ reviews to check for bought praise. / الصق 5 تقييمات أو أكثر."});
+  risk=Math.max(0,Math.min(100,Math.round(risk)));
+  const verdict=risk>=60?"⛔ Likely fake deal — do not pay yet / غالباً عرض وهمي":risk>=30?"⚠️ Suspicious — verify outside the ad / مشبوه، تحقق برا الإعلان":"✅ No strong fake patterns found / ماكو علامات قوية";
+  return{risk,verdict,realDiscount,flags,reviewCount:texts.length};
+}
+// === CORE END ===
+const $=id=>document.getElementById(id);let last=null;
+function run(){last=analyzeDeal({was:$("was").value,now:$("now").value,claimed:$("claimed").value,ship:$("ship").value,listing:$("listing").value,reviews:$("reviews").value});
+$("out").hidden=false;$("score").textContent=last.risk;$("score").style.color=last.risk>=60?"var(--bad)":last.risk>=30?"var(--warn)":"var(--ok)";
+$("verdict").textContent=last.verdict;
+$("summary").textContent=($("product").value||"This deal")+(last.realDiscount!=null?` · real discount ${last.realDiscount}%`:"")+` · ${last.reviewCount} reviews checked · nothing was uploaded`;
+$("flags").innerHTML=last.flags.map(f=>`<div class="flag ${f.level}">${f.text}</div>`).join("");
+$("out").scrollIntoView({behavior:"smooth"});}
+$("check").onclick=run;
+$("demoFake").onclick=()=>{$("product").value="Brand-name earbuds";$("was").value=200;$("now").value=19;$("claimed").value=95;$("ship").value=15;
+$("listing").value="CLOSING DOWN sale — everything must go! Only today, ends tonight, only a few left, hurry!";
+$("reviews").value=["5 - Amazing product!!! Best ever, highly recommend!!!","5 - Amazing product, best ever, highly recommend","5 - Perfect!!! Excellent quality!!! Fast shipping!!!","5 - Great product, love it, must buy!!!","5 - Amazing product!!! Best ever, highly recommend!!!"].join("\n");run();};
+$("demoReal").onclick=()=>{$("product").value="Cotton hoodie";$("was").value=60;$("now").value=42;$("claimed").value=30;$("ship").value=4;
+$("listing").value="Winter sale until Sunday. Sizes S–XL, cotton 80%. Returns within 14 days.";
+$("reviews").value=["5 - Fabric is thick and the hood is big, washed twice with no shrinking.","4 - Good quality for the price, sleeves run slightly long on me.","3 - Colour is darker than the photos but stitching is fine.","5 - Delivered in 3 days to Baghdad, size chart was accurate.","4 - Warm and comfortable, zipper feels a bit light."].join("\n");run();};
+$("copy").onclick=async()=>{if(!last)return;const t=`Fake Deal Check: ${$("product").value||"deal"} — risk ${last.risk}/100\n${last.verdict}\n`+last.flags.map(f=>"• "+f.text).join("\n")+"\nChecked free at https://ibo-agent-works.github.io/fake-deal-checker/";
+try{await navigator.clipboard.writeText(t);$("copy").textContent="Copied ✓";}catch(e){prompt("Copy:",t);}};
+</script></body></html>
